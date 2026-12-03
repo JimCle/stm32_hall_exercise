@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"iictest\startup_stm32f103xb.o"
+"iictest\main.o"
+"iictest\stm32f1xx_it.o"
+"iictest\stm32f1xx_hal_msp.o"
+"iictest\stm32f1xx_hal_gpio_ex.o"
+"iictest\stm32f1xx_hal_i2c.o"
+"iictest\stm32f1xx_hal.o"
+"iictest\stm32f1xx_hal_rcc.o"
+"iictest\stm32f1xx_hal_rcc_ex.o"
+"iictest\stm32f1xx_hal_gpio.o"
+"iictest\stm32f1xx_hal_dma.o"
+"iictest\stm32f1xx_hal_cortex.o"
+"iictest\stm32f1xx_hal_pwr.o"
+"iictest\stm32f1xx_hal_flash.o"
+"iictest\stm32f1xx_hal_flash_ex.o"
+"iictest\stm32f1xx_hal_exti.o"
+"iictest\system_stm32f1xx.o"
+--strict --scatter "IICTest\IICTest.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "IICTest.map" -o IICTest\IICTest.axf
