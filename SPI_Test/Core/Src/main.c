@@ -31,11 +31,15 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-	uint8_t pre=1,cur=1; 
+  uint8_t pre=1,cur=1; 
 	uint8_t LED_State=0;
+
+
+
 	//指令
 	uint8_t Write_EnableCmd[]={0x06};//写使能
 	uint8_t Erase[]={0x20,0x00,0x00,0x00};//扇区第0块擦除
+
 	
 
 /* USER CODE END PD */
@@ -58,7 +62,7 @@ static void MX_GPIO_Init(void);
 static void MX_SPI1_Init(void);
 /* USER CODE BEGIN PFP */
 static void saveL_State(uint8_t LED_State);//存储当前LED状态
-static void roadL_State(uint8_t LED_State);//读取当前LED状态
+static uint8_t roadL_State(void);//读取当前LED状态
 void WriteCmd(uint8_t *Cmd,uint8_t size);//写指令
 	
 
@@ -75,6 +79,7 @@ void WriteCmd(uint8_t *Cmd,uint8_t size)//写指令
 
 static void saveL_State(uint8_t LED_State)//存储当前LED状态
 {
+
 	//写使能
 	WriteCmd(Write_EnableCmd,1);
 	//扇区擦除
@@ -91,8 +96,16 @@ static void saveL_State(uint8_t LED_State)//存储当前LED状态
 	HAL_Delay(10);
 }
 
-static void roadL_State(uint8_t LED_State)//读取当前LED状态
+static uint8_t roadL_State(void)//读取当前LED状态
 {
+  uint8_t Read_Led_State=0xff;//接收读到的数据 
+  uint8_t ReadDtata_Cmd[]={0x03,0x00,0x00,0x00};//读指令
+  HAL_GPIO_WritePin(GPIOA,GPIO_PIN_4,GPIO_PIN_RESET);
+	HAL_SPI_Transmit(&hspi1,ReadDtata_Cmd,4,HAL_MAX_DELAY);
+  HAL_SPI_Receive(&hspi1,&Read_Led_State,1,HAL_MAX_DELAY);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_4,GPIO_PIN_SET);
+  
+  return Read_Led_State;
 
 }
 
@@ -106,8 +119,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-//	uint8_t pre=1,cur=1; 
-//	uint8_t LED_State=0;
+
 	
 
   /* USER CODE END 1 */
@@ -132,11 +144,17 @@ int main(void)
   MX_GPIO_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-
+  
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  LED_State=roadL_State();
+  if(LED_State==1)
+    HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_RESET);//亮
+  else
+    HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_SET);
+
   while (1)
   {
 		pre=cur;
@@ -156,12 +174,12 @@ int main(void)
 			{
 				if(LED_State==0)
 				{
-					HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_RESET);
+					HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_RESET);//亮
 					LED_State=1;
 				}
 				else
 				{
-					HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_SET);
+					HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_SET);//灭
 					LED_State=0;
 				}
 				saveL_State(LED_State);

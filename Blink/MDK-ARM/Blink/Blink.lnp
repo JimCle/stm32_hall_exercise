@@ -1,6 +1,7 @@
 --cpu Cortex-M3
 "blink\startup_stm32f103xb.o"
 "blink\main.o"
+"blink\gpio.o"
 "blink\stm32f1xx_it.o"
 "blink\stm32f1xx_hal_msp.o"
 "blink\stm32f1xx_hal_gpio_ex.o"
