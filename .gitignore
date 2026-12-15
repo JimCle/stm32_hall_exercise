@@ -1,0 +1,18 @@
+# Keil 用户配置文件
+*.uvguix.*
+
+# Keil 编译日志
+*.build_log.htm
+
+# Keil 编译输出文件
+*.axf
+*.hex
+*.bin
+*.map
+*.o
+*.d
+*.crf
+*.lst
+
+# Keil 用户工程选项（不需要共享时忽略）
+*.uvoptx
