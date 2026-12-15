@@ -1,0 +1,4 @@
+{
+    "C_Cpp.intelliSenseEngine": "default",
+    "stm32cube-ide-clangd.enable": false
+}
