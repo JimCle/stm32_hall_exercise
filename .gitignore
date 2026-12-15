@@ -1,18 +1,45 @@
-# Keil 用户配置文件
+# Keil MDK 编译输出与调试临时文件
+**/Objects/
+**/Listings/
+**/DebugConfig/
+**/RTE/
 *.uvguix.*
-
-# Keil 编译日志
+*.uvoptx
+*.scvd
 *.build_log.htm
+*.dep
+*.Administrator
 
-# Keil 编译输出文件
-*.axf
-*.hex
-*.bin
-*.map
+# 通用编译中间文件
 *.o
 *.d
 *.crf
+*.axf
+*.hex
+*.bin
+*.elf
+*.map
 *.lst
+*.lnp
+*.fed
+*.htm
+*.iex
+*.tra
 
-# Keil 用户工程选项（不需要共享时忽略）
-*.uvoptx
+# VS Code 个人配置与本地索引缓存
+**/.vscode/ipch/
+**/.vscode/.browse.c_cpp.db*
+**/.vscode/*.db
+**/.vscode/*.db-shm
+**/.vscode/*.db-wal
+**/.vscode/*.log
+**/.vscode/settings.json
+**/.vscode/launch.json
+
+# 系统与编辑器备份文件
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
