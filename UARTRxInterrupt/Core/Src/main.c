@@ -44,7 +44,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint32_t Blink=1000;
+static uint32_t Blink=1000;//闪灯速度
+static uint8_t RcDtata;//串口接收缓冲区
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,8 +95,11 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  //串口中断方式接收
+  HAL_UART_Receive_IT(&huart1,&RcDtata,1);
+
   while (1)
-  {
+  {//LED闪灯
     HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_RESET);
     HAL_Delay(Blink);
     HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_SET);
@@ -103,6 +107,17 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+  }
+  //回调函数
+  void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+  {
+    //闪灯三个速度等级
+    if(huart->Instance==USART1)
+    {
+
+    }
+
+    HAL_UART_Receive_IT(&huart1,&RcDtata,1);
   }
   /* USER CODE END 3 */
 }
