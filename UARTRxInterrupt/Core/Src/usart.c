@@ -21,6 +21,8 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
+extern uint8_t RcDtata;
+extern volatile uint32_t Blink;
 
 /* USER CODE END 0 */
 
@@ -118,5 +120,21 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 }
 
 /* USER CODE BEGIN 1 */
+//回调函数
+  void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+  {
+    //闪灯三个速度等级
+    if(huart->Instance==USART1)
+    {
+      if(RcDtata=='1')
+        Blink=1000;
+      else if(RcDtata=='2')  
+        Blink=500;
+      else if(RcDtata=='3')
+        Blink=100;  
+    }
+
+    HAL_UART_Receive_IT(&huart1,&RcDtata,1);
+  }
 
 /* USER CODE END 1 */

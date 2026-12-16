@@ -44,8 +44,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-static uint32_t Blink=1000;//闪灯速度
-static uint8_t RcDtata;//串口接收缓冲区
+volatile uint32_t Blink=1000;//闪灯速度
+uint8_t RcDtata=0;//串口接收缓冲区
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -108,17 +108,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
   }
-  //回调函数
-  void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
-  {
-    //闪灯三个速度等级
-    if(huart->Instance==USART1)
-    {
-
-    }
-
-    HAL_UART_Receive_IT(&huart1,&RcDtata,1);
-  }
+  
   /* USER CODE END 3 */
 }
 
