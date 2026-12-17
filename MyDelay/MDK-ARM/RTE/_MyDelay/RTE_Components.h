@@ -3,8 +3,8 @@
  * Auto generated Run-Time-Environment Component Configuration File
  *      *** Do not modify ! ***
  *
- * Project: 'MyDleay' 
- * Target:  'MyDleay' 
+ * Project: 'MyDelay' 
+ * Target:  'MyDelay' 
  */
 
 #ifndef RTE_COMPONENTS_H
