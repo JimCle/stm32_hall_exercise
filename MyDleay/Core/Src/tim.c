@@ -21,6 +21,10 @@
 #include "tim.h"
 
 /* USER CODE BEGIN 0 */
+volatile uint32_t ms_count=0;//毫秒计数
+
+//函数声明
+uint32_t MyGetTick(void);
 
 /* USER CODE END 0 */
 
@@ -108,5 +112,25 @@ void HAL_TIM_Base_MspDeInit(TIM_HandleTypeDef* tim_baseHandle)
 }
 
 /* USER CODE BEGIN 1 */
+void MyDelay(uint32_t ms)//自制延迟函数
+{
+  uint32_t time_over=0;
+  time_over=(MyGetTick()+ms);
+  while(MyGetTick()<time_over);
+}
+
+uint32_t MyGetTick(void)//获取系统时间
+{
+  return ms_count;
+}
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if(htim->Instance==TIM1)
+  {
+    ms_count++;//毫秒计数
+  }
+
+}
 
 /* USER CODE END 1 */
