@@ -1,18 +1,18 @@
 {
     "configurations": [
         {
-            "name": "MyDleay",
+            "name": "MyDelay",
             "includePath": [
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Core\\Inc",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Drivers\\STM32F1xx_HAL_Driver\\Inc",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Drivers\\STM32F1xx_HAL_Driver\\Inc\\Legacy",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Drivers\\CMSIS\\Device\\ST\\STM32F1xx\\Include",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Drivers\\CMSIS\\Include",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Core\\Inc",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Drivers\\STM32F1xx_HAL_Driver\\Inc",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Drivers\\STM32F1xx_HAL_Driver\\Inc\\Legacy",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Drivers\\CMSIS\\Device\\ST\\STM32F1xx\\Include",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Drivers\\CMSIS\\Include",
                 "D:\\App_Download\\keil_5_MDK\\Keil5\\ARM\\ARMCC\\include",
                 "D:\\App_Download\\keil_5_MDK\\Keil5\\ARM\\ARMCC\\include\\rw",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\MDK-ARM",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Core\\Src",
-                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDleay\\Drivers\\STM32F1xx_HAL_Driver\\Src"
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\MDK-ARM",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Core\\Src",
+                "d:\\College_Data_Homework\\other\\stm32_hall_exercise\\MyDelay\\Drivers\\STM32F1xx_HAL_Driver\\Src"
             ],
             "defines": [
                 "USE_HAL_DRIVER",
