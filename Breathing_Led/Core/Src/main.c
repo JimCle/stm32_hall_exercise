@@ -23,7 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "math.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -94,8 +94,20 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  HAL_TIM_PWM_Start(&htim1,TIM_CHANNEL_1);
+  HAL_TIMEx_PWMN_Start(&htim1,TIM_CHANNEL_1);
   while (1)
   {
+    float t;
+    uint32_t ARR_Value;
+    float duty;
+    uint32_t CRR_Value;
+
+    t=HAL_GetTick()*0.001;
+    ARR_Value=__HAL_TIM_GET_AUTORELOAD(&htim1);
+    duty=0.5*sin(2*3.14*t)+0.5;
+    CRR_Value=duty*(ARR_Value+1);
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1,CRR_Value);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
