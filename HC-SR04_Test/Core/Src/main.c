@@ -94,8 +94,60 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  
   while (1)
   {
+    uint8_t success=0;
+    __HAL_TIM_SetCounter(&htim1,0);//计数器清零
+    __HAL_TIM_CLEAR_FLAG(&htim1,TIM_FLAG_CC1);
+    __HAL_TIM_CLEAR_FLAG(&htim1,TIM_FLAG_CC2);//清除CC1和2的标志位
+    HAL_TIM_IC_Start(&htim1,TIM_CHANNEL_1);
+    HAL_TIM_IC_Start(&htim1,TIM_CHANNEL_2);//开启定时器
+    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0,GPIO_PIN_SET);//超声波Trig拉高10us
+    for(uint8_t i=0;i<10;i++);
+    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0,GPIO_PIN_RESET);
+    //等待超声波测距 等待50ms
+    uint32_t currenttime=HAL_GetTick()+50;
+    while(HAL_GetTick()<currenttime)//测距结束
+    {
+      
+      
+      __HAL_TIM_GET_FLAG(&htim1,TIM_FLAG_CC1);
+      __HAL_TIM_GET_FLAG(&htim1,TIM_FLAG_CC2);//获取CC1和2的标志位，都为1则捕获成功
+      if(__HAL_TIM_GET_FLAG(&htim1,TIM_FLAG_CC1)&&__HAL_TIM_GET_FLAG(&htim1,TIM_FLAG_CC2))
+      {
+        success=1;//捕获成功
+        break;
+      }      
+
+      
+    }
+
+    HAL_TIM_IC_Stop(&htim1,TIM_CHANNEL_1);
+    HAL_TIM_IC_Stop(&htim1,TIM_CHANNEL_2);//关闭定时器
+
+    uint32_t cc1,cc2;
+    cc1=__HAL_TIM_GET_COMPARE(&htim1,TIM_CHANNEL_1);
+    cc2=__HAL_TIM_GET_COMPARE(&htim1,TIM_CHANNEL_2);
+    if(success)
+    {
+      float pulse_width=(cc2-cc1)*1e-6;//传播时间s
+      float distance=pulse_width*340.0f/2.0f;//距离m
+
+      //距离小于5cm（0.05m）亮灯，大于灭灯
+      if(distance<0.05f)
+      {
+        HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_RESET);
+      }
+      else
+      {
+        HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_SET);
+      }
+    }
+
+    
+    
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
