@@ -18,12 +18,13 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -88,14 +89,42 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USART1_UART_Init();
+  MX_TIM1_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  //测试串口
+  // const char *message="你好世界";
+  // HAL_UART_Transmit(&huart1,(uint8_t*)message,strlen(message),HAL_MAX_DELAY);
+ extern void UART_Printf(const char *format, ...);
   while (1)
   {
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0,GPIO_PIN_SET);//点亮LED
+    HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_1);//启动TIM3的通道1的PWM输出
+    __HAL_TIM_CLEAR_FLAG(&htim1,TIM_FLAG_CC1);//清除CCR1标志位
+    //启动TIM1输入捕获CH1和CH2
+    HAL_TIM_IC_Start(&htim1,TIM_CHANNEL_1);
+    HAL_TIM_IC_Start(&htim1,TIM_CHANNEL_2);
+    while(__HAL_TIM_GET_FLAG(&htim1,TIM_FLAG_CC1)==0);//等待PWM第一个上升沿
+    __HAL_TIM_CLEAR_FLAG(&htim1,TIM_FLAG_CC1);//清除PWM第一个上升沿标志位
+    while(__HAL_TIM_GET_FLAG(&htim1,TIM_FLAG_CC1)==0);//等待PWM第二个上升沿
+    //关闭TIM1输入捕获CH1和CH2
+    HAL_TIM_IC_Stop(&htim1,TIM_CHANNEL_1);
+    HAL_TIM_IC_Stop(&htim1,TIM_CHANNEL_2);
+    //计算结果
+    uint32_t ccr1=__HAL_TIM_GET_COMPARE(&htim1,TIM_CHANNEL_1);//获取TIM1的CCR1寄存器的值
+    uint32_t ccr2=__HAL_TIM_GET_COMPARE(&htim1,TIM_CHANNEL_2);//获取TIM1的CCR2寄存器的值
+    float period=ccr1;//计算PWM的周期，单位为us
+    float pulse_width=ccr2;//脉宽，单位为us
+    float duty=(pulse_width/period)*100.0;//占空比
+
+    //串口打印
+    UART_Printf("周期：%.1f us,脉宽：%.1f us,占空比：%.1f%%\r\n",period,pulse_width,duty);
+    HAL_Delay(1000);//防止打印太快，1秒打印一次
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
