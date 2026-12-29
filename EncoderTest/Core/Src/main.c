@@ -45,6 +45,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+extern void UART_Printf(const char *format, ...);
 
 /* USER CODE END PV */
 
@@ -96,8 +97,13 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  HAL_TIM_Encoder_Start(&htim1,TIM_CHANNEL_1);
+  HAL_TIM_Encoder_Start(&htim1,TIM_CHANNEL_2);
   while (1)
   {
+    uint16_t encoder_count=__HAL_TIM_GET_COUNTER(&htim1);
+    UART_Printf("计数值=%u\r\n",encoder_count/2);
+    HAL_Delay(1000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
